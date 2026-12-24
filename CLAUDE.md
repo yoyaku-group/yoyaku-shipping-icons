@@ -52,7 +52,11 @@ ssh yoyaku-hetzner "cd /var/www/yoyaku.io/public_html && wp --allow-root plugin 
 ssh yoyaku-hetzner "grep ShippingLabel /var/www/yoyaku.io/public_html/wp-content/debug.log | tail -20"
 
 # Deploy after changes
-~/yoyaku-team-config/tools/01-core/deploy-plugin.sh yoyaku-shipping-icons
+# (once merged, one shop at a time; the log entry is written before)
+for shop in yoyaku.io yydistribution.fr; do
+  ~/yoyaku-team-config/tools/01-core/deploy-shop.py ~/repos/yoyaku-shipping-icons \
+    /var/www/$shop/public_html/wp-content/plugins/yoyaku-shipping-icons --log <entry.md> || break
+done
 ```
 
 ## WooCommerce Hooks
