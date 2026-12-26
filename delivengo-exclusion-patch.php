@@ -1,4 +1,10 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+if ( PHP_SAPI !== 'cli' ) {
+	exit;
+}
 // Patch pour exclure logo Delivengo du checkout seulement
 
 // Lecture du fichier original
