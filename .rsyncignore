@@ -32,6 +32,10 @@ docs/
 .local-dev-files
 .rsyncignore
 
+# Obsolete one-shot migration patch scripts (never deploy to prod)
+delivengo-exclusion-patch.php
+yoyaku-shipping-icons.php.v1.6.1-CORRECTED-20250817-223712
+
 # macOS root filesystem (accidentally synced)
 Applications/
 Users/
